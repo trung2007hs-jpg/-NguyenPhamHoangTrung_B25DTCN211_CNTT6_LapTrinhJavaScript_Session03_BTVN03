@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>b2</title>
+</head>
+
+<body>
+    <script>
+        let totalReturns;
+        do {
+            totalReturns = prompt("Hôm nay có bao nhiêu lượt trả sách?");
+        } while (totalReturns <= 0);
+        let lateCount = 0;
+        for (let i = 1; i <= totalReturns; i++) {
+            alert("Nhập thông tin lượt trả sách thứ " + i);
+            let readerName = prompt("Tên người trả:");
+            let bookName = prompt("Tên sách:");
+            let borrowedDays;
+            do {
+                borrowedDays = prompt("Số ngày đã mượn thực tế (>= 1):");
+            } while (borrowedDays < 1);
+            if (borrowedDays <= 14) {
+                console.log(readerName + " - " + bookName + ": Trả đúng hạn");
+            } else if (borrowedDays <= 21) {
+                console.log(readerName + " - " + bookName + ": Trả muộn nhẹ - Phạt nhắc nhở");
+                lateCount++;
+            } else {
+                console.log(readerName + " - " + bookName + ": Quá hạn nghiêm trọng - Cần ghi biên bản phạt");
+                lateCount++;
+            }
+        }
+        console.log("Tổng số lượt trả sách: " + totalReturns);
+        console.log("Số lượt trả muộn (>= 15 ngày): " + lateCount);
+    </script>
+</body>
+
+</html>

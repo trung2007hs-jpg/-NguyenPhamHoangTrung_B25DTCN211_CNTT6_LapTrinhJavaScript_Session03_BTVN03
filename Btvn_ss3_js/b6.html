@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        let totalFeedback = 0;
+        let seriousComplaint = 0;
+        let mediumComplaint = 0;
+        let lightComplaint = 0;
+        let improvementSuggestion = 0;
+        let positiveFeedback = 0;
+        while (true) {
+            let choice = prompt("Có khiếu nại/phản hồi mới từ bạn đọc không? (có/không)");
+            if (choice === "không") {
+                break;
+            }
+            if (choice === "có") {
+                let readerName;
+                do {
+                    readerName = prompt("Tên bạn đọc (không được để trống):");
+                } while (readerName === "");
+                let readerCard = prompt("Mã thẻ bạn đọc (có thể để trống):");
+                let feedbackType;
+                do {
+                    feedbackType = prompt(
+                        "Loại phản hồi:\n" +
+                        "1 - Phàn nàn / Khiếu nại\n" +
+                        "2 - Đề xuất cải thiện\n" +
+                        "3 - Phản hồi tích cực / Khen ngợi"
+                    );
+                } while (feedbackType !== "1" && feedbackType !== "2" && feedbackType !== "3");
+                let severity = "";
+                if (feedbackType === "1") {
+                    do {
+                        severity = prompt(
+                            "Mức độ nghiêm trọng:\n" +
+                            "1 - Nhẹ\n" +
+                            "2 - Trung bình\n" +
+                            "3 - Nghiêm trọng"
+                        );
+                    } while (severity !== "1" && severity !== "2" && severity !== "3");
+                }
+                let content = prompt("Nội dung ngắn gọn (tham khảo):");
+                totalFeedback++;
+                if (feedbackType === "1" && severity === "3") {
+                    console.log("→ Chuyển ngay lãnh đạo - Khiếu nại nghiêm trọng");
+                    seriousComplaint++;
+                } else if (feedbackType === "1" && severity === "2") {
+                    console.log("→ Ghi nhận, sẽ xử lý trong ngày - Khiếu nại trung bình");
+                    mediumComplaint++;
+                } else if (feedbackType === "1" && severity === "1") {
+                    console.log("→ Xử lý ngay tại quầy - Khiếu nại nhẹ");
+                    lightComplaint++;
+                } else if (feedbackType === "2") {
+                    console.log("→ Cảm ơn! Đề xuất đã được ghi nhận");
+                    improvementSuggestion++;
+                } else if (feedbackType === "3") {
+                    console.log("→ Cảm ơn bạn đã phản hồi tích cực!");
+                    positiveFeedback++;
+                }
+            }
+        }
+        console.log("----- BÁO CÁO CUỐI CA -----");
+        console.log("Tổng số phản hồi/khiếu nại đã xử lý: " + totalFeedback);
+        console.log("Số khiếu nại nghiêm trọng (mức 3): " + seriousComplaint);
+        console.log("Số khiếu nại trung bình (mức 2): " + mediumComplaint);
+        console.log("Số khiếu nại nhẹ (mức 1): " + lightComplaint);
+        console.log("Số đề xuất cải thiện: " + improvementSuggestion);
+        console.log("Số phản hồi tích cực: " + positiveFeedback);
+    </script>
+</body>
+
+</html>
