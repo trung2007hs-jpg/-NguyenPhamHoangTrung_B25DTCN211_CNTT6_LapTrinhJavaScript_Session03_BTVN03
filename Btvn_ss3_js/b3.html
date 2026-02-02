@@ -22,10 +22,10 @@
                 let borrowedDays;
                 let extendDays;
                 do {
-                    borrowedDays = prompt("Số ngày đã mượn hiện tại (>= 1):");
+                    borrowedDays = Number(prompt("Số ngày đã mượn hiện tại (>= 1):"));
                 } while (borrowedDays < 1);
                 do {
-                    extendDays = prompt("Số ngày muốn gia hạn thêm (>= 1):");
+                    extendDays = Number(prompt("Số ngày muốn gia hạn thêm (>= 1):"));
                 } while (extendDays < 1);
                 let totalDays = borrowedDays + extendDays;
                 if (totalDays > 60) {

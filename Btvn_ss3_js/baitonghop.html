@@ -13,7 +13,7 @@
         let i = 0;
         while (i < 3) {
             password = prompt("Nhập mật khẩu:");
-            if (password == "admin123") {
+            if (password === "admin123") {
                 console.log("Đăng nhập thành công");
                 break;
             } else {
@@ -30,17 +30,19 @@
                     "Chọn chức năng:\n" +
                     "1. Nhập lô sách mới\n" +
                     "2. Vẽ sơ đồ kệ sách\n" +
-                    "3. Thoát");
+                    "3. Thoát"
+                );
                 switch (choice) {
                     case "1":
-                        let number = parseInt(prompt("Bạn muốn nhập bao nhiêu cuốn sách?"));
+                        let number;
+                        do {
+                            number = Number(prompt("Bạn muốn nhập bao nhiêu cuốn sách?"));
+                        } while (isNaN(number) || number <= 0);
                         let totalPrice = 0;
                         for (let i = 1; i <= number; i++) {
-                            let price = parseFloat(
-                                prompt(`Nhập giá tiền cuốn sách thứ ${i}: `)
+                            let price = Number(prompt(`Nhập giá tiền cuốn sách thứ ${i}:`)
                             );
-
-                            if (price <= 0) {
+                            if (isNaN(price) || price <= 0) {
                                 console.log("Giá tiền không hợp lệ, bỏ qua cuốn sách này");
                                 continue;
                             }
@@ -61,7 +63,7 @@
                         }
                         break;
                     case "3":
-                        console.log("Cam on vi da den");
+                        console.log("Cảm ơn vì đã đến");
                         break;
                     default:
                         console.log("Lựa chọn không hợp lệ!");

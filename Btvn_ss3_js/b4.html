@@ -27,7 +27,7 @@
                 let bookName = prompt("Nhập tên sách:");
                 let quantity;
                 do {
-                    quantity = prompt("Số lượng thực tế trong kho (>= 0):");
+                    quantity = Number(prompt("Số lượng thực tế trong kho (>= 0):"));
                 } while (quantity < 0);
                 let status;
                 do {
@@ -37,7 +37,7 @@
                 if (status === "2") {
                     alert("Kết quả: Sách mất");
                     lostBooks++;
-                } else if (status === "1" && quantity == 0) {
+                } else if (status === "1" && quantity === 0) {
                     alert("Kết quả: Sách hết (vẫn còn trong hệ thống)");
                     outOfStockBooks++;
                 } else if (status === "1" && quantity >= 10) {

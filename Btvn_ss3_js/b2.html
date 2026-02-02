@@ -11,7 +11,7 @@
     <script>
         let totalReturns;
         do {
-            totalReturns = prompt("Hôm nay có bao nhiêu lượt trả sách?");
+            totalReturns = Number(prompt("Hôm nay có bao nhiêu lượt trả sách?"));
         } while (totalReturns <= 0);
         let lateCount = 0;
         for (let i = 1; i <= totalReturns; i++) {
